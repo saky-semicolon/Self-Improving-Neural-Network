@@ -1,0 +1,69 @@
+# Continual Learning configuration
+defaults:
+  - _self_
+
+# Model settings
+model:
+  input_channels: 3
+  hidden_channels: [64, 64, 64, 64]
+  output_dim: 64
+  dropout: 0.1
+
+# Dataset settings
+dataset:
+  name: "split_cifar10"
+  image_size: 32
+  batch_size: 64
+  num_workers: 4
+
+# Continual learning strategy
+continual_learning:
+  method: "ewc"  # Options: ewc, replay, joint, fine_tune
+  
+  # EWC parameters
+  ewc_lambda: 5000.0
+  fisher_estimation_samples: 1000
+  
+  # Replay buffer parameters (for replay methods)
+  replay_buffer_size: 1000
+  replay_batch_size: 32
+  
+  # Task setup
+  num_tasks: 5
+  classes_per_task: 2
+
+# Training settings
+training:
+  epochs_per_task: 100
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "adam"
+  
+  # Learning rate scheduler
+  scheduler:
+    type: "step"
+    step_size: 30
+    gamma: 0.1
+
+# Evaluation settings
+evaluation:
+  test_frequency: 10
+  save_checkpoint: true
+  compute_forgetting_measure: true
+
+# Hardware settings
+device: "cuda"
+seed: 1234
+
+# Logging
+logging:
+  wandb:
+    project: "self_improving_nn"
+    entity: null
+  tensorboard:
+    log_dir: "./logs/tensorboard"
+
+# Paths
+checkpoint_dir: "./checkpoints"
+log_dir: "./logs"
+data_dir: "./data"

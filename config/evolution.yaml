@@ -1,0 +1,45 @@
+# Evolution configuration
+defaults:
+  - _self_
+
+# Base model settings (inherited from meta-learning)
+model:
+  input_channels: 3
+  hidden_channels: [64, 64, 64, 64]
+  output_dim: 64
+
+# Evolution parameters
+evolution:
+  population_size: 6
+  generations: 10
+  mutation_rate: 0.3
+  crossover_rate: 0.5
+  
+  # Selection method
+  selection_method: "tournament"
+  tournament_size: 3
+  
+  # Elitism
+  elite_ratio: 0.1
+
+# Fitness evaluation settings
+fitness:
+  dataset: "omniglot"
+  n_way: 5
+  k_shot: 1
+  q_query: 15
+  val_episodes: 100
+
+# Training settings
+training:
+  learning_rate: 0.001
+  weight_decay: 0.0001
+
+# Hardware settings
+device: "cuda"
+seed: 1234
+
+# Paths
+checkpoint_dir: "./checkpoints"
+log_dir: "./logs"
+output_dir: "./outputs"

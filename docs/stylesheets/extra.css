@@ -1,0 +1,338 @@
+/* Custom CSS for MkDocs Material theme */
+
+:root {
+  --md-primary-fg-color: #3f51b5;
+  --md-primary-fg-color--light: #5c6bc0;
+  --md-primary-fg-color--dark: #303f9f;
+  --md-accent-fg-color: #ff5722;
+  --md-code-bg-color: #f5f5f5;
+  --md-code-fg-color: #37474f;
+}
+
+/* Custom styling for the home page hero section */
+.hero-section {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 4rem 2rem;
+  text-align: center;
+  border-radius: 8px;
+  margin: 2rem 0;
+}
+
+.hero-section h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  font-weight: 300;
+}
+
+.hero-section p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+/* Grid cards styling */
+.grid.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.grid.cards .card {
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px;
+  padding: 1.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.grid.cards .card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Code block enhancements */
+.highlight pre {
+  border-radius: 6px;
+  border-left: 4px solid var(--md-primary-fg-color);
+}
+
+/* Admonition custom styles */
+.admonition.info {
+  border-left-color: #2196f3;
+}
+
+.admonition.success {
+  border-left-color: #4caf50;
+}
+
+.admonition.warning {
+  border-left-color: #ff9800;
+}
+
+.admonition.tip {
+  border-left-color: #00bcd4;
+}
+
+/* Table styling */
+.md-typeset table:not([class]) {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--md-primary-fg-color);
+  color: white;
+  font-weight: 500;
+}
+
+/* Navigation enhancements */
+.md-nav__item .md-nav__link--active {
+  font-weight: 600;
+}
+
+/* Custom button styling */
+.md-button {
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.md-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Code annotation styling */
+.md-annotation {
+  font-weight: 500;
+}
+
+/* Mermaid diagram styling */
+.mermaid {
+  text-align: center;
+  margin: 2rem 0;
+}
+
+/* Search result highlighting */
+.md-search-result__article {
+  border-radius: 6px;
+}
+
+/* Footer styling */
+.md-footer {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Custom badge styling */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border-radius: 0.375rem;
+  margin: 0.125rem;
+}
+
+.badge-primary {
+  color: white;
+  background-color: var(--md-primary-fg-color);
+}
+
+.badge-success {
+  color: white;
+  background-color: #4caf50;
+}
+
+.badge-warning {
+  color: white;
+  background-color: #ff9800;
+}
+
+.badge-info {
+  color: white;
+  background-color: #2196f3;
+}
+
+/* Performance comparison table styling */
+.comparison-table {
+  margin: 2rem 0;
+}
+
+.comparison-table th:first-child {
+  background-color: var(--md-default-fg-color--lighter);
+  color: var(--md-default-fg-color);
+}
+
+.comparison-table .check {
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.comparison-table .cross {
+  color: #f44336;
+  font-weight: bold;
+}
+
+/* Architecture diagram container */
+.architecture-diagram {
+  background: white;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 2rem 0;
+  text-align: center;
+}
+
+/* Code example with title */
+.code-example {
+  margin: 2rem 0;
+}
+
+.code-example-title {
+  background: var(--md-primary-fg-color);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 6px 6px 0 0;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.code-example pre {
+  margin-top: 0;
+  border-radius: 0 0 6px 6px;
+}
+
+/* Statistics box */
+.stats-box {
+  display: flex;
+  justify-content: space-around;
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px;
+  padding: 2rem;
+  margin: 2rem 0;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--md-primary-fg-color);
+  display: block;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--md-default-fg-color--light);
+  margin-top: 0.5rem;
+}
+
+/* Feature grid */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.feature-item {
+  text-align: center;
+  padding: 1.5rem;
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px;
+}
+
+.feature-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+/* Timeline styling */
+.timeline {
+  position: relative;
+  margin: 2rem 0;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--md-primary-fg-color);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2rem;
+  padding-left: 1.5rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1.5rem;
+  top: 0.5rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--md-primary-fg-color);
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+  
+  .stats-box {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .grid.cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dark theme adjustments */
+[data-md-color-scheme="slate"] {
+  .hero-section {
+    background: linear-gradient(135deg, #1a237e 0%, #3949ab 100%);
+  }
+  
+  .architecture-diagram {
+    background: var(--md-default-bg-color);
+    border-color: var(--md-default-fg-color--lightest);
+  }
+  
+  .code-example-title {
+    background: var(--md-primary-fg-color--dark);
+  }
+}
+
+/* Print styles */
+@media print {
+  .md-header,
+  .md-sidebar,
+  .md-footer {
+    display: none !important;
+  }
+  
+  .md-content {
+    margin: 0 !important;
+  }
+}

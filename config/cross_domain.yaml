@@ -1,0 +1,106 @@
+# Cross-Domain Generalization configuration
+defaults:
+  - _self_
+
+# Model settings
+model:
+  backbone: "resnet18"
+  pretrained: true
+  feature_dim: 512
+  classifier_hidden_dims: [256, 128]
+  dropout: 0.2
+
+# Multi-modal support
+modalities:
+  vision:
+    enabled: true
+    input_size: [3, 224, 224]
+    augmentation:
+      horizontal_flip: 0.5
+      rotation: 15
+      color_jitter: 0.1
+  
+  text:
+    enabled: false
+    vocab_size: 10000
+    embedding_dim: 300
+    max_length: 512
+  
+  audio:
+    enabled: false
+    sample_rate: 16000
+    n_mels: 80
+    hop_length: 512
+
+# Domain adaptation settings
+domain_adaptation:
+  method: "dann"  # Options: dann, coral, mmd, adversarial
+  
+  # DANN parameters
+  dann:
+    domain_loss_weight: 0.1
+    gradient_reversal_lambda: 1.0
+  
+  # CORAL parameters
+  coral:
+    correlation_loss_weight: 0.5
+  
+  # MMD parameters
+  mmd:
+    kernel_type: "rbf"
+    kernel_mul: 2.0
+    bandwidth: 1.0
+
+# Dataset settings
+datasets:
+  source_domains: ["cifar10", "mnist"]
+  target_domains: ["svhn", "stl10"]
+  batch_size: 64
+  num_workers: 4
+  
+  # Data augmentation
+  augmentation:
+    enabled: true
+    random_crop: true
+    normalize: true
+
+# Training settings
+training:
+  epochs: 200
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "adam"
+  
+  # Domain adaptation specific
+  domain_steps_ratio: 0.5  # Ratio of domain adaptation steps
+  
+  # Learning rate scheduler
+  scheduler:
+    type: "cosine"
+    T_max: 200
+    eta_min: 0.0001
+
+# Evaluation settings
+evaluation:
+  test_frequency: 10
+  cross_validation: false
+  metrics: ["accuracy", "f1", "domain_accuracy"]
+
+# Hardware settings
+device: "cuda"
+mixed_precision: true
+seed: 1234
+
+# Logging
+logging:
+  wandb:
+    project: "cross_domain_adaptation"
+    entity: null
+  tensorboard:
+    log_dir: "./logs/tensorboard"
+
+# Paths
+checkpoint_dir: "./checkpoints"
+log_dir: "./logs"
+data_dir: "./data"
+results_dir: "./results"

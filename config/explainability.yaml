@@ -1,0 +1,97 @@
+# Explainability and Visualization configuration
+defaults:
+  - _self_
+
+# Model settings
+model:
+  checkpoint_path: null  # Path to trained model checkpoint
+  architecture: "prototypical"  # Options: prototypical, resnet, custom
+
+# Explainability methods
+explainability:
+  methods:
+    gradcam:
+      enabled: true
+      target_layer: "features.3"  # Layer to compute gradients
+      use_guided: true
+    
+    integrated_gradients:
+      enabled: true
+      steps: 50
+      baseline: "zeros"  # Options: zeros, gaussian, uniform
+    
+    lime:
+      enabled: true
+      num_samples: 1000
+      num_features: 100
+      kernel_width: 0.25
+    
+    shap:
+      enabled: true
+      explainer_type: "deep"  # Options: deep, gradient, kernel
+      num_background_samples: 100
+
+# Dataset settings for explanation
+dataset:
+  name: "omniglot"
+  subset_size: 100  # Number of samples to explain
+  batch_size: 8
+  
+  # Specific samples to explain
+  sample_indices: null  # If null, random samples will be selected
+
+# Visualization settings
+visualization:
+  # Output formats
+  formats: ["png", "pdf", "html"]
+  
+  # Figure settings
+  figure_size: [12, 8]
+  dpi: 300
+  colormap: "viridis"
+  
+  # Heatmap settings
+  heatmap:
+    alpha: 0.6
+    overlay: true
+    threshold: 0.3
+  
+  # Attribution settings
+  attribution:
+    normalize: true
+    clip_percentile: 99
+    smooth: true
+
+# Analysis settings
+analysis:
+  # Quantitative metrics
+  metrics:
+    faithfulness: true
+    sensitivity: true
+    infidelity: true
+    
+  # Comparative analysis
+  compare_methods: true
+  statistical_tests: true
+  
+  # Class-wise analysis
+  per_class_analysis: true
+
+# Hardware settings
+device: "cuda"
+seed: 1234
+
+# Logging and output
+logging:
+  level: "INFO"
+  save_explanations: true
+  
+output:
+  base_dir: "./explanations"
+  create_report: true
+  report_format: "html"  # Options: html, pdf, jupyter
+
+# Paths
+checkpoint_dir: "./checkpoints"
+results_dir: "./results"
+figures_dir: "./figures"

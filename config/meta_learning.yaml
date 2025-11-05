@@ -1,0 +1,55 @@
+# Meta-learning configuration
+defaults:
+  - _self_
+
+# Dataset settings
+dataset:
+  name: "omniglot"
+  root: "./data"
+  image_size: 84
+
+# Model architecture
+model:
+  input_channels: 3
+  hidden_channels: [64, 64, 64, 64]
+  output_dim: 64
+  use_dropout: false
+  dropout_rate: 0.1
+
+# Few-shot learning settings
+few_shot:
+  n_way: 5
+  k_shot: 1
+  q_query: 15
+  episodes_per_epoch: 100
+  val_episodes: 200
+
+# Training settings
+training:
+  epochs: 30
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  batch_size: 64
+  
+  # Scheduler settings
+  scheduler: "step"
+  step_size: 10
+  gamma: 0.5
+  
+  # Gradient clipping
+  grad_clip: 1.0
+  
+  # Logging
+  log_interval: 10
+
+# Hardware settings
+device: "cuda"
+num_workers: 4
+
+# Reproducibility
+seed: 1234
+
+# Paths
+checkpoint_dir: "./checkpoints"
+log_dir: "./logs"
+output_dir: "./outputs"

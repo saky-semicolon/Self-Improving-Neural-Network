@@ -1,0 +1,48 @@
+# Core dependencies
+torch>=1.13.0
+torchvision>=0.14.0
+numpy>=1.21.0
+pandas>=1.3.0
+matplotlib>=3.5.0
+seaborn>=0.11.0
+tqdm>=4.62.0
+Pillow>=8.3.0
+
+# Machine Learning
+scikit-learn>=1.0.0
+scipy>=1.7.0
+
+# Audio processing
+librosa>=0.9.0
+soundfile>=0.10.0
+
+# Text processing
+datasets>=2.0.0
+transformers>=4.20.0
+
+# Explainability
+captum>=0.5.0
+shap>=0.41.0
+lime>=0.2.0
+
+# Development & Testing
+pytest>=6.2.0
+pytest-cov>=3.0.0
+black>=22.0.0
+flake8>=4.0.0
+isort>=5.10.0
+mypy>=0.950
+
+# Logging & Monitoring
+tensorboard>=2.8.0
+wandb>=0.12.0
+
+# Configuration
+omegaconf>=2.2.0
+hydra-core>=1.2.0
+
+# Utilities
+rich>=12.0.0
+click>=8.0.0
+jupyter>=1.0.0
+jupyterlab>=3.4.0

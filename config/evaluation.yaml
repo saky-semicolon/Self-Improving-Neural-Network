@@ -1,0 +1,104 @@
+# Evaluation and Benchmarking configuration
+defaults:
+  - _self_
+
+# Model settings
+models_to_evaluate:
+  - name: "prototypical_baseline"
+    checkpoint_path: "./checkpoints/prototypical_baseline.pth"
+    architecture: "prototypical"
+  
+  - name: "evolved_prototypical"
+    checkpoint_path: "./checkpoints/evolved_prototypical.pth" 
+    architecture: "adaptive_prototypical"
+  
+  - name: "continual_prototypical"
+    checkpoint_path: "./checkpoints/continual_prototypical.pth"
+    architecture: "prototypical"
+
+# Benchmark datasets
+benchmarks:
+  few_shot:
+    datasets: ["omniglot", "mini_imagenet", "tiered_imagenet"]
+    n_way_values: [5, 10, 20]
+    k_shot_values: [1, 5, 10]
+    q_query: 15
+    episodes: 600
+  
+  continual_learning:
+    datasets: ["split_cifar10", "split_cifar100", "permuted_mnist"]
+    num_tasks: [5, 10, 20]
+    classes_per_task: [2, 5, 10]
+  
+  cross_domain:
+    source_target_pairs:
+      - ["cifar10", "svhn"]
+      - ["mnist", "mnist_m"]
+      - ["office31_amazon", "office31_webcam"]
+
+# Evaluation metrics
+metrics:
+  classification:
+    - "accuracy"
+    - "precision"
+    - "recall" 
+    - "f1_score"
+    - "auc_roc"
+  
+  few_shot:
+    - "episode_accuracy"
+    - "confidence_interval"
+    - "adaptation_speed"
+  
+  continual_learning:
+    - "average_accuracy"
+    - "forgetting_measure"
+    - "backward_transfer"
+    - "forward_transfer"
+  
+  efficiency:
+    - "parameters_count"
+    - "flops"
+    - "inference_time"
+    - "memory_usage"
+
+# Statistical analysis
+statistics:
+  confidence_level: 0.95
+  bootstrap_samples: 1000
+  significance_tests: ["t_test", "mann_whitney"]
+  multiple_comparisons: "bonferroni"
+
+# Evaluation settings
+evaluation:
+  cross_validation: 5
+  random_seeds: [42, 123, 456, 789, 1337]
+  
+  # Resource monitoring
+  monitor_resources: true
+  max_memory_gb: 16
+  timeout_minutes: 60
+
+# Visualization and reporting
+reporting:
+  generate_plots: true
+  plot_types: ["box", "violin", "bar", "scatter"]
+  
+  create_tables: true
+  table_formats: ["latex", "markdown", "csv"]
+  
+  statistical_summary: true
+  
+  # Output formats
+  report_formats: ["html", "pdf", "json"]
+
+# Hardware settings
+device: "cuda"
+mixed_precision: false
+seed: 42
+
+# Paths
+checkpoint_dir: "./checkpoints"
+results_dir: "./results"
+benchmark_dir: "./benchmarks"
+reports_dir: "./reports"
