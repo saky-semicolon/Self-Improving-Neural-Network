@@ -1,4 +1,4 @@
-# Self-Improving Neural Networks
+# Self-Improving Neural Networks.
 
 <div align="center">
   <h3>A Comprehensive Framework for Self-Improving Neural Networks</h3>
